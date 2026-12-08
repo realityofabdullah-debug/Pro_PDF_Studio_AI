@@ -112,6 +112,7 @@ def search_line_with_position(pdf_bytes: bytes, line_query: str) -> list:
     doc.close()
     return matches
 
+
 # ==========================================
 # PART 2: PAGE MANIPULATION & EXTRACTION
 # ==========================================
@@ -127,6 +128,9 @@ def remove_page_range(pdf_bytes: bytes, start_page: int, end_page: int) -> bytes
     e_idx = min(total - 1, end_page - 1)
 
     if s_idx <= e_idx:
+        if (e_idx - s_idx + 1) >= total:
+            doc.close()
+            raise ValueError("تمام صفحات ڈیلیٹ نہیں کیے جا سکتے؛ کم از کم ایک صفحہ باقی رہنا ضروری ہے۔")
         doc.delete_pages(from_page=s_idx, to_page=e_idx)
 
     out_bytes = doc.tobytes()
