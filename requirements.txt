@@ -1,0 +1,7 @@
+streamlit
+pymupdf
+google-genai
+python-docx
+fpdf2
+pillow
+requests
