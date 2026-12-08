@@ -336,8 +336,11 @@ elif sec == "2. Search & Page Tools":
                 p_from = st.number_input("Start Page to Remove", min_value=1, max_value=total_pg, value=1)
                 p_to = st.number_input("End Page to Remove", min_value=1, max_value=total_pg, value=min(2, total_pg))
                 if st.button("Remove Pages & Return PDF", use_container_width=True):
-                    st.session_state["trimmed_pdf"] = remove_page_range(pdf_bytes, int(p_from), int(p_to))
-                    st.success(f"Removed pages {p_from} to {p_to}!")
+                    try:
+                        st.session_state["trimmed_pdf"] = remove_page_range(pdf_bytes, int(p_from), int(p_to))
+                        st.success(f"Removed pages {p_from} to {p_to}!")
+                    except ValueError:
+                        st.warning("⚠️ Cannot delete all pages. At least one page must remain in the PDF.")
                 if "trimmed_pdf" in st.session_state:
                     render_three_option_bar(f"Trimmed_{st.session_state.active_pdf_name}", "Trimmed PDF", "trm_pdf", pdf_bytes=st.session_state["trimmed_pdf"])
 
